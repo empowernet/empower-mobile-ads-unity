@@ -1,0 +1,31 @@
+{
+  "name": "net.empower.mobile.ads",
+  "version": "1.2.2",
+  "displayName": "Empower Mobile Ads",
+  "description": "Empower Mobile Ads SDK for Unity. Supports banner, interstitial, rewarded, app-open, and preroll ad formats with built-in mediation.",
+  "unity": "6000.0",
+  "unityRelease": "45f1",
+  "license": "MIT",
+  "documentationUrl": "https://developers.empower.net/docs/empower-mobile-ads-unity-sdk/unity/getting-started/",
+  "changelogUrl": "https://github.com/empowernet/empower-mobile-ads-unity/blob/master/CHANGELOG.md",
+  "keywords": [
+    "ads",
+    "advertising",
+    "mediation",
+    "banner",
+    "interstitial",
+    "rewarded",
+    "preroll"
+  ],
+  "samples": [
+    {
+      "displayName": "Android Ad Tester",
+      "description": "On-device test harness with buttons for every ad format, a mock-appview toggle, and a live event log. Attach EmpowerAdTester to a GameObject and build for Android.",
+      "path": "Samples~/AndroidAdTester"
+    }
+  ],
+  "author": {
+    "name": "Empower",
+    "url": "https://empower.net"
+  }
+}

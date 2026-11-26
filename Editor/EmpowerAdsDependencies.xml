@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dependencies>
+  <androidPackages>
+    <!-- Keep the versions in step with EmpowerSdkVersion in EmpowerAdsEditor.cs. -->
+    <androidPackage spec="net.empower.mobile.ads:empower-mobile-ads:5.9.17">
+      <repositories>
+        <repository>https://maven.empower.net/release</repository>
+        <repository>https://artifacts.applovin.com/android</repository>
+      </repositories>
+    </androidPackage>
+    <!-- Mediation adapters for AppLovin MAX and Google. Needs minSdk 24 and compileSdk 35. -->
+    <androidPackage spec="net.empower.mobile.ads:empower-mobile-ads-mediation:5.9.17">
+      <repositories>
+        <repository>https://maven.empower.net/release</repository>
+        <repository>https://artifacts.applovin.com/android</repository>
+        <repository>https://artifact.bytedance.com/repository/pangle/</repository>
+        <repository>https://android-sdk.is.com/</repository>
+        <repository>https://maven.ogury.co</repository>
+        <repository>https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea</repository>
+      </repositories>
+    </androidPackage>
+    <!-- The bridge's preroll view is a media3 PlayerView. Same version as the SDK ships. -->
+    <androidPackage spec="androidx.media3:media3-ui:1.8.1" />
+    <androidPackage spec="androidx.media3:media3-common:1.8.1" />
+    <!-- Needed so the bridge's MockResponseInterceptor (okhttp3.Interceptor) compiles; matches the
+         SDK's bundled OkHttp version. EDM4U cannot express compileOnly (the non-EDM4U fallback in
+         EmpowerAdsEditor.cs uses it); the SDK already ships OkHttp at runtime and Gradle dedupes. -->
+    <androidPackage spec="com.squareup.okhttp3:okhttp:4.12.0" />
+  </androidPackages>
+  <iosPods>
+    <iosPod name="EmpowerMobileAds" version="~> 9.8.11">
+      <sources>
+        <source>https://github.com/empowernet/specs.git</source>
+      </sources>
+    </iosPod>
+  </iosPods>
+</dependencies>

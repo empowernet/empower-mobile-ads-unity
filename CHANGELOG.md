@@ -1,0 +1,72 @@
+# Changelog
+
+## [1.2.2] - 2026-11-26
+
+### Added
+- The package is available from OpenUPM and from its public GitHub repository. See the README for the install steps.
+
+### Changed
+- The documentation lives at [developers.empower.net](https://developers.empower.net/docs/empower-mobile-ads-unity-sdk/unity/getting-started/). The Package Manager links to it.
+- The native Android SDK stays at 5.9.17.
+
+## [1.2.1] - 2026-11-26
+
+### Changed (Android)
+- Upgraded the native Android SDK from 5.9.16 to 5.9.17. Native ads in boxes of 200dp and taller are shown in their final arrangement from the first frame.
+
+### Fixed (Android)
+- A video inside a banner or native ad plays. Before, it stayed black in the Unity player. This works with both the Activity and the GameActivity entry point.
+
+## [1.2.0] - 2026-11-26
+
+### Requirements (Android)
+- Unity 6000.0.45f1 or newer, or 6000.1 or newer. On an older editor the Android build stops with an error that names the required version.
+- Minimum API Level 24 (Android 7.0), up from 21.
+- Target API Level 35 or higher, or "Automatic (highest installed)" with API 35 or higher installed.
+
+### Changed (Android)
+- Upgraded the native Android SDK from 5.7.28 to 5.9.16. Highlights, with no change needed in your game:
+  - Zones can be preloaded, so the first ad shows at once. Empower turns this on for each zone.
+  - Banners are kept across scenes.
+  - Banner zones can serve native ads.
+  - A status listener hears `Failed` once, when a zone has really given up.
+  - `OnSdkReady` can follow `OnSdkFailed`, because the SDK keeps trying to start.
+  - Several memory leaks and crashes are fixed.
+- The package adds the Empower mediation bundle with the AppLovin MAX and Google adapters. You no longer add adapters yourself.
+- `PauseBannerZone` also stops the refresh of the zone. `ResumeBannerZone` starts it again.
+- A banner is placed inside the safe area, clear of the status bar, the navigation bar and the display cutout.
+- A banner container takes the height of the ad on display. `height` is now the smallest height of the container.
+- `PrivacyMode.Automatic` runs the consent flow before the SDK starts.
+
+### Added (Android)
+- `EmpowerAds.OnAdRevenuePaid` reports the revenue of every paid impression as an `EmpowerAdRevenue`. Forward it to your analytics or attribution SDK.
+- A `LoadBannerAd` overload takes `customParameters` for Google banner targeting.
+- **Validate Setup** checks the Unity version and the minimum API level.
+- A build with **Minify** on keeps the package's Android bridge.
+
+### Fixed (Android)
+- The `Rewarded` status reaches the game.
+- Banners load with the **Activity** entry point as well as **GameActivity**.
+- Builds with EDM4U no longer fail with "requires core library desugaring to be enabled".
+
+## [1.1.2] - 2026-11-24
+
+### Changed (iOS)
+- Upgraded the native iOS SDK to `~> 9.8.11`. Re-resolve your iOS dependencies and run `pod update EmpowerMobileAds` in the exported Xcode project.
+
+### Fixed (iOS)
+- Unity 6 iOS builds compile again. The game's own minimum iOS version is kept.
+- A banner takes the height of the ad on display.
+- A game without EDM4U gets the same native SDK version as a game with it.
+
+## [1.1.1] - 2026-08-09
+
+### Changed (iOS)
+- Upgraded the native iOS SDK to `~> 9.6.3`.
+
+## [1.0.0] - 2026-06-18
+
+### Added
+- Banner, interstitial, rewarded, app open and preroll ads.
+- GDPR privacy and consent management.
+- Android Ad Tester sample for trying every ad format on a device.

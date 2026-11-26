@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+*.swp
+
+# IDE
+.idea/
+.vscode/
+*.sln
+*.csproj
+
+# Unity test project artifacts
+TestProject~/
+
+# Build output
+build/
+*.unitypackage

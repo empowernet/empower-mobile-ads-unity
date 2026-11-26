@@ -1,0 +1,117 @@
+{
+  "version": "6.2.3.30",
+  "refresh": 240,
+  "noktaId": "test-nokta-id",
+  "siteId": "5e26ac1ee4b01404b021a70e",
+  "time": 1768426265048,
+  "usage": {
+    "gam": true,
+    "admob": true,
+    "applovin": true,
+    "video": true
+  },
+  "sessions": [],
+  "events": {
+    "screen": "https://ng.virgul.com/screenview?c=[screen]&r=test_android&appVer=&userId=&l=&mt=&et=&v="
+  },
+  "ads": {
+    "159316": {
+      "type": "bannersdk",
+      "refresh": 30,
+      "sessionable": true,
+      "provider": "dfp",
+      "adSize": "320x50",
+      "adSizes": ["320x50"],
+      "code": "ca-app-pub-3940256099942544/6300978111",
+      "codes": ["ca-app-pub-3940256099942544/6300978111"],
+      "adview": "https://test.advertune.com/adview?zone=159316",
+      "view": "https://test.advertune.com/view?zone=159316",
+      "click": "https://test.advertune.com/click?zone=159316",
+      "timeout": 10000,
+      "videoDelay": 0,
+      "priority": ["dfp"],
+      "disabledZoneIds": [],
+      "customParameters": {}
+    },
+    "159318": {
+      "type": "interstitial",
+      "refresh": 0,
+      "sessionable": true,
+      "provider": "dfp",
+      "adSize": "interstitial",
+      "adSizes": ["interstitial"],
+      "code": "ca-app-pub-3940256099942544/1033173712",
+      "codes": ["ca-app-pub-3940256099942544/1033173712"],
+      "adview": "",
+      "view": "https://test.advertune.com/view?zone=159318",
+      "click": "https://test.advertune.com/click?zone=159318",
+      "timeout": 10000,
+      "videoDelay": 0,
+      "priority": ["dfp"],
+      "disabledZoneIds": [],
+      "customParameters": {}
+    },
+    "159319": {
+      "type": "rewarded",
+      "refresh": 0,
+      "sessionable": false,
+      "provider": "dfp",
+      "adSize": "rewarded",
+      "adSizes": ["rewarded"],
+      "code": "ca-app-pub-3940256099942544/5224354917",
+      "codes": ["ca-app-pub-3940256099942544/5224354917"],
+      "adview": "https://test.advertune.com/adview?zone=159319",
+      "view": "https://test.advertune.com/view?zone=159319",
+      "click": "https://test.advertune.com/click?zone=159319",
+      "timeout": 10000,
+      "videoDelay": 0,
+      "priority": ["dfp"],
+      "disabledZoneIds": [],
+      "customParameters": {}
+    },
+    "161465": {
+      "type": "appopen",
+      "sessionable": true,
+      "code": "ca-app-pub-3940256099942544/9257395921",
+      "codes": ["ca-app-pub-3940256099942544/9257395921"],
+      "adview": "https://test.advertune.com/adview?zone=161465",
+      "view": "https://test.advertune.com/view?zone=161465",
+      "click": "https://test.advertune.com/click?zone=161465",
+      "timeout": 10000
+    },
+    "159320": {
+      "type": "preroll",
+      "adview": "https://test.advertune.com/adview?zone=159320",
+      "view": "https://test.advertune.com/view?zone=159320",
+      "click": "https://test.advertune.com/click?zone=159320",
+      "timeout": 10000,
+      "vasts": [
+        {
+          "vast": "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_preroll_skippable&sz=640x480&ciu_szs=300x250&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&impl=s&correlator=",
+          "provider": "ima",
+          "dfpStartRequest": ""
+        }
+      ]
+    }
+  },
+  "profile": {
+    "site": "test_android",
+    "targetCtr": "0",
+    "appVer": "44",
+    "targetCr": "0",
+    "extAppCode": "5.1.0",
+    "extAppVer": "1.0.0",
+    "category": "appviews",
+    "env": "appandroid",
+    "batteryLevel": "30"
+  },
+  "properties": {
+    "sessionRefresh": "0",
+    "amazonId": "",
+    "appId": "",
+    "siteId": "5e26ac1ee4b01404b021a70e",
+    "url": "https://test_android",
+    "npa": "0",
+    "remoteLog": "wss://socket.doviz.com"
+  }
+}
