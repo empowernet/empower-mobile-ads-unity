@@ -217,13 +217,7 @@ namespace Empower.MobileAds.Editor
         }
         // Keep in step with Editor/EmpowerAdsDependencies.xml (EDM4U reads that one; this is the
         // Podfile written when EDM4U is not installed).
-        private const string NativeSdkVersion = "~> 9.8.11";
-
-        /// <summary>
-        /// Google AdMob application identifier required in Info.plist.
-        /// Change this value if your app uses a different GADApplicationIdentifier.
-        /// </summary>
-        private const string GADApplicationIdentifier = "ca-app-pub-3940256099942544~1458002511";
+        private const string NativeSdkVersion = "~> 9.9.0";
 
         /// <summary>
         /// Purpose string shown in the iOS App Tracking Transparency (ATT) prompt.
@@ -306,6 +300,38 @@ namespace Empower.MobileAds.Editor
         }
 
         /// <summary>
+        /// GADApplicationIdentifier, which the Google Mobile Ads SDK needs or it stops the app at launch.
+        /// The ID from Project Settings > Empower Mobile Ads wins; without one, an ID the game already has
+        /// (from Google's Unity plugin, or its own Info.plist) is kept; only when there is none does Google's
+        /// test ID go in, with a warning. The package used to write the test ID over everything, so a game
+        /// got no real AdMob or Google ads (none through AppLovin MAX either, video natives included)
+        /// unless it edited the package.
+        /// </summary>
+        private static void SetAdMobAppId(PlistElementDict root)
+        {
+            string configured = EmpowerAdsSettings.Load()?.IosAdMobAppId ?? "";
+            string existing = root["GADApplicationIdentifier"]?.AsString() ?? "";
+
+            if (EmpowerAdsSettings.IsValidAppId(configured))
+            {
+                root.SetString("GADApplicationIdentifier", configured);
+                Debug.Log($"{Tag} Set GADApplicationIdentifier = {configured} (Project Settings).");
+                return;
+            }
+            if (!string.IsNullOrEmpty(configured))
+                Debug.LogError($"{Tag} The AdMob app ID in Project Settings > Empower Mobile Ads is not valid: '{configured}'. " +
+                               "Expected ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX.");
+            if (!string.IsNullOrEmpty(existing) && existing != EmpowerAdsSettings.TestAdMobAppId)
+            {
+                Debug.Log($"{Tag} Keeping the game's GADApplicationIdentifier = {existing}.");
+                return;
+            }
+            root.SetString("GADApplicationIdentifier", EmpowerAdsSettings.TestAdMobAppId);
+            Debug.LogWarning($"{Tag} No AdMob app ID set: using Google's test ID, which serves no real AdMob or Google ads " +
+                             "(none through AppLovin MAX either). Set yours in Project Settings > Empower Mobile Ads.");
+        }
+
+        /// <summary>
         /// Adds GADApplicationIdentifier and other required keys to Info.plist.
         /// </summary>
         private static void ModifyInfoPlist(string buildPath)
@@ -321,12 +347,7 @@ namespace Empower.MobileAds.Editor
             plist.ReadFromFile(plistPath);
             PlistElementDict root = plist.root;
 
-            // GADApplicationIdentifier — required by Google Mobile Ads SDK
-            if (!string.IsNullOrEmpty(GADApplicationIdentifier))
-            {
-                root.SetString("GADApplicationIdentifier", GADApplicationIdentifier);
-                Debug.Log($"{Tag} Set GADApplicationIdentifier = {GADApplicationIdentifier}");
-            }
+            SetAdMobAppId(root);
 
             // NSUserTrackingUsageDescription — shown in the ATT prompt before the SDK
             // requests IDFA authorization on iOS 14.5+. Required or the app crashes

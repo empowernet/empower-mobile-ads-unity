@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.3] - 2026-11-27
+
+### Fixed (iOS)
+- Your AdMob app ID reaches the iOS build. Set it in **Project Settings > Empower Mobile Ads > AdMob App ID**. Package updates keep it.
+
+### Changed (iOS)
+- Upgraded the native iOS SDK from 9.8.11 to 9.9.0.
+
 ## [1.2.2] - 2026-11-26
 
 ### Added
