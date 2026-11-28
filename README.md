@@ -30,7 +30,7 @@ Or add the registry to `Packages/manifest.json` yourself:
     }
   ],
   "dependencies": {
-    "net.empower.mobile.ads": "1.2.3"
+    "net.empower.mobile.ads": "1.2.4"
   }
 }
 ```
@@ -40,7 +40,7 @@ Or add the registry to `Packages/manifest.json` yourself:
 Open **Window > Package Manager**, click **+**, choose **Add package from git URL...** and enter:
 
 ```
-https://github.com/empowernet/empower-mobile-ads-unity.git#v1.2.3
+https://github.com/empowernet/empower-mobile-ads-unity.git#v1.2.4
 ```
 
 ## Documentation

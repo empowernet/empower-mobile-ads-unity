@@ -2,14 +2,14 @@
 <dependencies>
   <androidPackages>
     <!-- Keep the versions in step with EmpowerSdkVersion in EmpowerAdsEditor.cs. -->
-    <androidPackage spec="net.empower.mobile.ads:empower-mobile-ads:5.9.17">
+    <androidPackage spec="net.empower.mobile.ads:empower-mobile-ads:5.9.19">
       <repositories>
         <repository>https://maven.empower.net/release</repository>
         <repository>https://artifacts.applovin.com/android</repository>
       </repositories>
     </androidPackage>
     <!-- Mediation adapters for AppLovin MAX and Google. Needs minSdk 24 and compileSdk 35. -->
-    <androidPackage spec="net.empower.mobile.ads:empower-mobile-ads-mediation:5.9.17">
+    <androidPackage spec="net.empower.mobile.ads:empower-mobile-ads-mediation:5.9.19">
       <repositories>
         <repository>https://maven.empower.net/release</repository>
         <repository>https://artifacts.applovin.com/android</repository>

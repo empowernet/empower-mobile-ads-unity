@@ -740,10 +740,20 @@ public final class EmpowerAdsBridge {
 
             int[] origin = new int[2];
             rootView.getLocationInWindow(origin);
-            params.leftMargin = Math.max(0, left - origin[0]);
-            params.topMargin = Math.max(0, top - origin[1]);
-            params.rightMargin = Math.max(0, right - (decor.getWidth() - origin[0] - rootView.getWidth()));
-            params.bottomMargin = Math.max(0, bottom - (decor.getHeight() - origin[1] - rootView.getHeight()));
+            int leftMargin = Math.max(0, left - origin[0]);
+            int topMargin = Math.max(0, top - origin[1]);
+            int rightMargin = Math.max(0, right - (decor.getWidth() - origin[0] - rootView.getWidth()));
+            int bottomMargin = Math.max(0, bottom - (decor.getHeight() - origin[1] - rootView.getHeight()));
+            if ((params.gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.CENTER_HORIZONTAL) {
+                leftMargin = rightMargin = Math.max(leftMargin, rightMargin);
+            }
+            if ((params.gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.CENTER_VERTICAL) {
+                topMargin = bottomMargin = Math.max(topMargin, bottomMargin);
+            }
+            params.leftMargin = leftMargin;
+            params.topMargin = topMargin;
+            params.rightMargin = rightMargin;
+            params.bottomMargin = bottomMargin;
         } catch (Exception e) {
             Log.w(TAG, "applySafeArea failed, banner placed without insets", e);
         }

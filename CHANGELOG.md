@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.4] - 2026-11-28
+
+### Fixed (Android)
+- A centered banner sits in the middle of the screen on phones with a camera cutout on one side, such as landscape games. Before, it was pushed sideways by the cutout and a full width banner ran off the edge of the screen.
+- A banner from AppLovin MAX keeps the width you give it. Before, it always spread across the whole screen.
+- On tablets a banner from AppLovin MAX with a phone width such as 320 shows a 728 wide leaderboard when the screen has room.
+
+### Changed (Android)
+- Upgraded the native Android SDK from 5.9.17 to 5.9.19.
+
 ## [1.2.3] - 2026-11-27
 
 ### Fixed (iOS)

@@ -1,6 +1,6 @@
 {
   "name": "net.empower.mobile.ads",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "displayName": "Empower Mobile Ads",
   "description": "Empower Mobile Ads SDK for Unity. Supports banner, interstitial, rewarded, app-open, and preroll ad formats with built-in mediation.",
   "unity": "6000.0",
