@@ -66,6 +66,9 @@ namespace Empower.MobileAds.Internal
         private static extern void _EmpowerAds_ShowRewarded(string zoneId);
 
         [DllImport("__Internal")]
+        private static extern void _EmpowerAds_ShowRewardedWithCustomData(string zoneId, string customData);
+
+        [DllImport("__Internal")]
         private static extern void _EmpowerAds_LoadAppOpenAd(string zoneId);
 
         [DllImport("__Internal")]
@@ -324,6 +327,18 @@ namespace Empower.MobileAds.Internal
             try
             {
                 _EmpowerAds_ShowRewarded(zoneId);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"{Tag} ShowRewarded failed: {e.Message}");
+            }
+        }
+
+        public void ShowRewarded(string zoneId, string customData)
+        {
+            try
+            {
+                _EmpowerAds_ShowRewardedWithCustomData(zoneId, customData ?? "");
             }
             catch (Exception e)
             {

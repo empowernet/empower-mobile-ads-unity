@@ -279,6 +279,11 @@ namespace Empower.MobileAds.Internal
             Call("showRewarded", zoneId);
         }
 
+        public void ShowRewarded(string zoneId, string customData)
+        {
+            Call("showRewardedWithCustomData", zoneId, customData);
+        }
+
         // ------------------------------------------------------------------ //
         //  App Open Ads
         // ------------------------------------------------------------------ //

@@ -496,6 +496,14 @@ public final class EmpowerAdsBridge {
      * signals that the ad was dismissed.
      */
     public static void showRewarded(final String zoneId) {
+        showRewardedAd(zoneId, null);
+    }
+
+    public static void showRewardedWithCustomData(final String zoneId, final String customData) {
+        showRewardedAd(zoneId, customData);
+    }
+
+    private static void showRewardedAd(final String zoneId, final String customData) {
         final Activity activity = UnityPlayer.currentActivity;
         if (activity == null) return;
 
@@ -503,13 +511,18 @@ public final class EmpowerAdsBridge {
             @Override
             public void run() {
                 try {
-                    EMAManager.showRewarded(zoneId, activity, new kotlin.jvm.functions.Function0<kotlin.Unit>() {
+                    kotlin.jvm.functions.Function0<kotlin.Unit> onComplete = new kotlin.jvm.functions.Function0<kotlin.Unit>() {
                         @Override
                         public kotlin.Unit invoke() {
                             sendAdEvent("OnRewardedStatusChanged", "closed", zoneId, null, null);
                             return kotlin.Unit.INSTANCE;
                         }
-                    });
+                    };
+                    if (customData != null) {
+                        EMAManager.showRewarded(zoneId, activity, customData, onComplete);
+                    } else {
+                        EMAManager.showRewarded(zoneId, activity, onComplete);
+                    }
                 } catch (Exception e) {
                     Log.e(TAG, "showRewarded exception", e);
                     sendAdEvent("OnRewardedStatusChanged", "failed", zoneId, null, e.getMessage());

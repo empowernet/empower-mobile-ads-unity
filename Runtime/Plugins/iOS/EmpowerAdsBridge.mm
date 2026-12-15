@@ -111,6 +111,11 @@ void _EmpowerAds_ShowRewarded(const char* zoneId) {
     [[EmpowerAdsBridge shared] showRewardedWithZoneId:NSStringFromCString(zoneId)];
 }
 
+void _EmpowerAds_ShowRewardedWithCustomData(const char* zoneId, const char* customData) {
+    [[EmpowerAdsBridge shared] showRewardedWithZoneId:NSStringFromCString(zoneId)
+                                           customData:NSStringFromCString(customData)];
+}
+
 // ===== App Open Ads =======================================================
 
 void _EmpowerAds_LoadAppOpenAd(const char* zoneId) {

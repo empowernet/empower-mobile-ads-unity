@@ -295,10 +295,19 @@ public class EmpowerAdsBridge: NSObject {
     }
 
     @objc public func showRewarded(zoneId: String) {
+        showRewarded(zoneId: zoneId, customData: nil)
+    }
+
+    /// `customData` is sent with the server side reward callback of AdMob, Ad Manager and
+    /// AppLovin MAX (`custom_data` / `{CUSTOM_DATA}`). `nil` or empty sends none.
+    @objc public func showRewarded(zoneId: String, customData: String?) {
         DispatchQueue.main.async { [weak self] in
             guard let vc = self?.rootViewController() else {
                 return
             }
+            // The SDK reads a zone's SSV customData when the ad is shown. Written on every show,
+            // so a show without customData does not send the previous show's.
+            EMAManager.shared.setRewardedSSVCustomData(customData, zoneId: zoneId)
             EMAManager.shared.showRewarded(zoneId: zoneId, from: vc, onComplete: nil)
         }
     }

@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.5] - 2026-12-15
+
+### Added
+- `EmpowerAds.ShowRewarded` takes an optional `customData`. It is sent with the server side reward callback of AdMob, Ad Manager and AppLovin MAX, as `custom_data` or `{CUSTOM_DATA}`. A show without it sends none. Keep `&` and `+` out of it: AppLovin MAX does not escape them, so a `&` cuts the value and a `+` arrives as a space. Separate fields with `:` or `|`.
+
+### Changed (iOS)
+- Upgraded the native iOS SDK to 9.9.8 (`~> 9.9.8`), which adds the server side verification `customData`.
+
+### Changed (Android)
+- Upgraded the native Android SDK from 5.9.19 to 5.12.2.
+- AdMob and Ad Manager can now mediate AppLovin and DT Exchange too. AppLovin under an AdMob or Ad Manager ad unit and AppLovin MAX zones work side by side in the same app.
+- Native ads can take a separate size for video when the server sends one for the zone, and the SDK's own native layout is rearranged with the AdChoices icon in the top left corner.
+- The SDK now reports app version 57 to Empower, so your zones can get the settings made for this version.
+
 ## [1.2.4] - 2026-11-28
 
 ### Fixed (Android)

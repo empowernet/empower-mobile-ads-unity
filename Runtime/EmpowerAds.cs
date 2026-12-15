@@ -320,9 +320,15 @@ namespace Empower.MobileAds
         /// Shows a previously loaded rewarded ad for the specified zone.
         /// </summary>
         /// <param name="zoneId">The ad zone identifier.</param>
-        public static void ShowRewarded(string zoneId)
+        /// <param name="customData">Optional. Sent with the server side reward callback of AdMob,
+        /// Ad Manager and AppLovin MAX, as <c>custom_data</c> or <c>{CUSTOM_DATA}</c>. Keep it under
+        /// 8 KB and keep <c>&amp;</c> and <c>+</c> out of it.</param>
+        public static void ShowRewarded(string zoneId, string customData = null)
         {
-            Platform.ShowRewarded(zoneId);
+            if (customData == null)
+                Platform.ShowRewarded(zoneId);
+            else
+                Platform.ShowRewarded(zoneId, customData);
         }
 
         // ------------------------------------------------------------------ //

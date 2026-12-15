@@ -88,6 +88,11 @@ namespace Empower.MobileAds.Internal
             Debug.Log($"{Tag} ShowRewarded({zoneId})");
         }
 
+        public void ShowRewarded(string zoneId, string customData)
+        {
+            Debug.Log($"{Tag} ShowRewarded({zoneId}, {customData})");
+        }
+
         // App Open
 
         public void LoadAppOpenAd(string zoneId)

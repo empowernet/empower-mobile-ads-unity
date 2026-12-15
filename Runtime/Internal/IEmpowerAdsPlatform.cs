@@ -32,6 +32,7 @@ namespace Empower.MobileAds.Internal
         // Rewarded
         void LoadRewardedAd(string zoneId);
         void ShowRewarded(string zoneId);
+        void ShowRewarded(string zoneId, string customData);
 
         // App Open
         void LoadAppOpenAd(string zoneId);
