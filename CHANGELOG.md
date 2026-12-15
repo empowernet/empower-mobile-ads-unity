@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.2.7] - 2026-12-15
+
+### Fixed (Android)
+- When a full screen ad is still on screen, `EmpowerAds.ShowInterstitial`, `EmpowerAds.ShowRewarded` and `EmpowerAds.ShowAppOpen` report `Closed` without showing and keep the loaded ad. This happens for example when the game shows an app open ad as soon as it comes back from a rewarded ad. Before, the second ad failed to show and the loaded ad was thrown away.
+
+### Changed (Android)
+- Upgraded the native Android SDK from 5.12.2 to 5.12.3.
+
+## [1.2.6] - 2026-12-15
+
+### Fixed (iOS)
+- Without the External Dependency Manager, the Podfile the package writes now asks for the native iOS SDK this release needs. Before, it still asked for `~> 9.9.0`, so it never required the 9.9.8 that 1.2.5 depends on.
+
+### Changed (iOS)
+- Upgraded the native iOS SDK from 9.9.8 to 9.9.10 (`~> 9.9.10`). No code change is needed in your game. Run **Assets > External Dependency Manager > iOS Resolver > Install Cocoapods**, or `pod update EmpowerMobileAds` in the exported Xcode project.
+- Personalized Google ads come back in the same session once the user allows tracking. Before, the first launch after an install sent every AdMob and Ad Manager request as non-personalized until the app closed, even after the user allowed tracking.
+- AppLovin under an AdMob or Ad Manager ad unit is ready within a second of the start. Before, Google often gave it up after 30 seconds, and AppLovin was missing from Ad Manager waterfalls for that session. AppLovin now always starts with Empower's key.
+- AdMob and Ad Manager mediation networks (DT Exchange, InMobi, Liftoff, Meta, Mintegral, Pangle, Unity) are started even when AppLovin MAX's Google adapter starts Google first.
+
 ## [1.2.5] - 2026-12-15
 
 ### Added

@@ -217,7 +217,7 @@ namespace Empower.MobileAds.Editor
         }
         // Keep in step with Editor/EmpowerAdsDependencies.xml (EDM4U reads that one; this is the
         // Podfile written when EDM4U is not installed).
-        private const string NativeSdkVersion = "~> 9.9.0";
+        private const string NativeSdkVersion = "~> 9.9.10";
 
         /// <summary>
         /// Purpose string shown in the iOS App Tracking Transparency (ATT) prompt.
@@ -522,7 +522,7 @@ end
         private const string Tag = "[Empower Mobile Ads]";
         // Keep in step with Editor/EmpowerAdsDependencies.xml (EDM4U reads that one; these are
         // the lines written into the Gradle project when EDM4U is not installed).
-        private const string EmpowerSdkVersion = "5.12.2";
+        private const string EmpowerSdkVersion = "5.12.3";
         private const string DesugarJdkLibsVersion = "2.1.5";
         private const string BridgeKeepRule = "-keep class net.empower.mobile.ads.unity.** { *; }";
 
